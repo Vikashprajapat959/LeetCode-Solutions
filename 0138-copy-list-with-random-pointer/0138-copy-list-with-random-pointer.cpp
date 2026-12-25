@@ -17,41 +17,28 @@ public:
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        if (head == NULL)
-            return NULL;
-
-        Node* curr = head;
-
-        while (curr != NULL) {
-            Node* copy = new Node(curr->val);
-            copy->next = curr->next;
-            curr->next = copy;
-            curr = copy->next;
+     unordered_map<Node*, Node*> m;
+        if(head==NULL){
+            return head;
         }
-
-        curr = head;
-
-        while (curr != NULL) {
-            if (curr->random != NULL) {
-                curr->next->random = curr->random->next;
-            }
-            curr = curr->next->next;
+        Node* newhead = new Node(head->val);
+        Node* oldpointer = head->next;
+        Node* newpointer = newhead;
+        m[head] = newhead;
+        while(oldpointer!=NULL){
+            Node* copyNode = new Node(oldpointer->val);
+            m[oldpointer] = copyNode;
+            newpointer->next = copyNode;
+            oldpointer= oldpointer->next;
+            newpointer = newpointer->next;
         }
-
-        curr = head;
-        Node* newHead = head->next;
-
-        while (curr != NULL) {
-            Node* copy = curr->next;
-            curr->next = copy->next;
-
-            if (copy->next != NULL) {
-                copy->next = copy->next->next;
-            }
-
-            curr = curr->next;
+        oldpointer= head;
+        newpointer= newhead;
+        while(oldpointer!=NULL){
+            newpointer->random = m[oldpointer->random];
+             oldpointer= oldpointer->next;
+            newpointer = newpointer->next;
         }
-
-        return newHead;
-    }
+          return newhead;
+        }
 };
