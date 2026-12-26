@@ -1,32 +1,27 @@
 class Solution {
 public:
     Node* flatten(Node* head) {
-        if (!head) return head;
 
-        Node* curr = head;
-        while (curr) {
-            if (!curr->child) {
-                curr = curr->next;
-                continue;
-            }
-
-            Node* child = curr->child;
-            Node* temp = child;
-            while (temp->next) {
-                temp = temp->next;
-            }
-            Node* childTail = temp;
-            if (curr->next) {
-                curr->next->prev = childTail;
-                childTail->next = curr->next;
-            }
-
-            curr->next = child;
-            child->prev = curr;
-            curr->child = nullptr;
-            curr = curr->next;
-        }
-
+if(head == NULL){
+    return head;
+}
+Node* curr = head;
+while(curr!=NULL){
+    if(curr->child!=NULL){
+    Node* next = curr->next;
+    curr->next = flatten(curr->child);
+    curr->next->prev = curr;
+    curr->child=NULL;
+    while(curr->next != NULL){
+    curr = curr->next;
+}
+    if(next != NULL){
+        curr->next = next;
+        next->prev = curr;
+    }
+}
+    curr = curr->next;
+}
         return head;
     }
 };
