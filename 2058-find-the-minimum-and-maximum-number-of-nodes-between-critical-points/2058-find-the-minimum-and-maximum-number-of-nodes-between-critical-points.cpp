@@ -2,38 +2,31 @@
 class Solution {
 public:
     vector<int> nodesBetweenCriticalPoints(ListNode* head) {
-        vector<int> ans = {-1, -1};
-
-        ListNode* prev = head;
+          ListNode* prev = head;
         ListNode* curr = head->next;
-
-        int index = 1;
-        int first = -1;
-        int last = -1;
+        int i = 1;
+        int prevcripo = 0;
+        int fircripo = 0;
         int minDist = INT_MAX;
+        while(curr->next!=NULL){
 
-        while (curr->next != NULL) {
-            if ((curr->val > prev->val && curr->val > curr->next->val) ||
-                (curr->val < prev->val && curr->val < curr->next->val)) {
-
-                if (first == -1) {
-                    first = index;
-                } else {
-                    minDist = min(minDist, index - last);
+            if((curr->val < prev->val && curr->val < curr->next->val) ||(curr->val > prev->val && curr->val > curr->next->val)){
+                if(prevcripo==0){
+                    prevcripo = i;
+                    fircripo = i;
                 }
-
-                last = index;
+                else{
+                    minDist = min(minDist,i-prevcripo);
+                    prevcripo = i;
+                }
             }
-
+            i++;
             prev = curr;
             curr = curr->next;
-            index++;
         }
-
-        if (first == last) {
-            return ans;
+        if(minDist == INT_MAX){
+            return {-1,-1};
         }
-
-        return {minDist, last - first};
+        return {minDist,prevcripo-fircripo};
     }
 };
