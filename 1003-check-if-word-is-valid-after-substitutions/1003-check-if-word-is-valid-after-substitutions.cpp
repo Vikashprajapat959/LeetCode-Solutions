@@ -1,24 +1,35 @@
 class Solution {
 public:
     bool isValid(string s) {
-        stack<char> st;
-        for (char c : s) {
-            if (c == 'c') {
-                if (st.size() < 2)
+        if(s[0]!='a') return false;
+        stack<char>st;
+        for(int ch:s){
+            if(ch == 'a')
+                st.push(ch);
+            else if(ch =='b'){
+              if(!st.empty() && st.top() == 'a'){
+                st.push(ch);
+              }
+              else{
+                return false;
+              }
+
+            }
+            else{
+                 if(!st.empty() && st.top() == 'b'){
+                st.pop();
+                if(!st.empty() && st.top() == 'a'){
+                    st.pop();
+                }
+                else
                     return false;
                 
-                char c1 = st.top();
-                st.pop();
-                char c2 = st.top();
-                st.pop();
-                if (c2 != 'a' || c1 != 'b')
-                    return false;
-
-            } else {
-                st.push(c);
+              }
+              else 
+              return false;
             }
+            
         }
-
         return st.empty();
-    }
+         }
 };
