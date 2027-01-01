@@ -2,25 +2,27 @@ class Solution {
 public:
     string simplifyPath(string path) {
         string token = "";
-        stringstream ss(path);
-        stack<string> st;
+       stringstream ss(path);
+        vector<string> st;
         while(getline(ss,token,'/')){
-            if(token==""|| token == ".") continue;
-            if(token!= ".."){
-                st.push(token);
+            if(token == "."|| token ==""){
+                continue;
+            }
+            if(token !=".."){
+                st.push_back(token);
             }
             else if(!st.empty()){
-                st.pop();   
+                st.pop_back();
             }
         }
         if(st.empty()){
             return "/";
         }
         string result = "";
-while(!st.empty()){
-    result = "/"+st.top()+ result;
-    st.pop();
-}
-  return result;
+      
+        for(int i = 0; i < st.size(); i++) {
+            result = result + "/" + st[i];
+        }
+       return  result;
     }
 };
